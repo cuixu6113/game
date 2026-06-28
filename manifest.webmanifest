@@ -1,0 +1,17 @@
+{
+  "name": "后宫嫔妃升职记",
+  "short_name": "嫔妃升职记",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff9ee",
+  "theme_color": "#7c1f28",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

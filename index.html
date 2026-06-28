@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#7c1f28" />
+    <title>后宫嫔妃升职记</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <img class="palace-art" src="assets/palace.svg" alt="" />
+        <div class="topbar-content">
+          <div class="dynasty-line">
+            <span id="dynastyName">景熙王朝</span>
+            <button class="icon-btn" id="renameBtn" aria-label="改元">改</button>
+          </div>
+          <h1 id="pageTitle">后宫现任总览</h1>
+          <div class="meta-row">
+            <span id="eraText">景熙 1年</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="view is-active" id="view-palace" data-title="后宫现任总览">
+          <div class="section-head">
+            <h2>定额高位</h2>
+            <span id="seatCount">0/22</span>
+          </div>
+          <div class="seat-board" id="seatBoard"></div>
+          <div class="section-head lower-head">
+            <h2>无定额低位</h2>
+            <span id="lowerCount">0人</span>
+          </div>
+          <div class="lower-list" id="lowerList"></div>
+        </section>
+
+        <section class="view" id="view-recruit" data-title="新增人员">
+          <div class="action-grid">
+            <button class="command-btn" data-action="old">潜邸</button>
+            <button class="command-btn" data-action="recruit">选秀</button>
+            <button class="command-btn" data-action="official">进献</button>
+            <button class="command-btn" data-action="folk">寻访</button>
+            <button class="command-btn" data-action="tribute">藩贡</button>
+            <button class="command-btn" data-action="customPerson">记事</button>
+          </div>
+          <div class="section-head">
+            <h2>入宫渠道</h2>
+            <span>四类新人·潜邸旧人</span>
+          </div>
+          <div class="channel-grid">
+            <article><strong>潜邸旧人</strong><span>太子妃、侧妃、侍妾登基后重册</span></article>
+            <article><strong>年度选秀</strong><span>礼部拣选秀女入宫</span></article>
+            <article><strong>官员进献</strong><span>文武官员进献世家女子</span></article>
+            <article><strong>民间寻访</strong><span>良家女子由内廷采选</span></article>
+            <article><strong>外族藩贡</strong><span>藩邦贵女入侍中宫</span></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-living" data-title="在世嫔妃档案">
+          <div class="action-grid">
+            <button class="command-btn" data-action="festival">嘉奖</button>
+            <button class="command-btn" data-action="title">封号</button>
+            <button class="command-btn" data-action="promote">晋位</button>
+            <button class="command-btn" data-action="demote">降位</button>
+            <button class="command-btn" data-action="cold">冷宫</button>
+            <button class="command-btn" data-action="death">薨逝</button>
+            <button class="command-btn" data-action="personEvent">履历</button>
+          </div>
+          <div class="section-head">
+            <h2>在世在位</h2>
+            <span id="activeCount">0人</span>
+          </div>
+          <div class="card-list" id="peopleList"></div>
+        </section>
+
+        <section class="view" id="view-cold" data-title="冷宫废妃档案">
+          <div class="action-grid two">
+            <button class="command-btn" data-action="pardon">复位</button>
+            <button class="command-btn" data-action="coldEvent">记事</button>
+          </div>
+          <div class="section-head">
+            <h2>冷宫废妃</h2>
+            <span id="coldCount">0人</span>
+          </div>
+          <div class="card-list" id="coldList"></div>
+        </section>
+
+        <section class="view" id="view-dead" data-title="已故嫔妃追封档案">
+          <div class="action-grid two">
+            <button class="command-btn" data-action="posthumous">追封</button>
+            <button class="command-btn" data-action="deadEvent">身后</button>
+          </div>
+          <div class="section-head">
+            <h2>已故薨逝</h2>
+            <span id="deadCount">0人</span>
+          </div>
+          <div class="card-list" id="deadList"></div>
+        </section>
+
+        <section class="view" id="view-children" data-title="皇子公主玉牒">
+          <div class="action-grid">
+            <button class="command-btn" data-action="birth">添嗣</button>
+            <button class="command-btn" data-action="heir">立储</button>
+            <button class="command-btn" data-action="childTitle">封爵</button>
+            <button class="command-btn" data-action="childEvent">履历</button>
+          </div>
+          <div class="section-head">
+            <h2>玉牒总谱</h2>
+            <span id="childCount">0人</span>
+          </div>
+          <div class="card-list" id="childrenList"></div>
+        </section>
+
+        <section class="view" id="view-chronicle" data-title="王朝大事记">
+          <div class="action-grid">
+            <button class="command-btn primary" id="nextYearBtn">明年</button>
+            <button class="command-btn" data-action="setYear">纪年</button>
+            <button class="command-btn" data-action="chronicleEvent">大事</button>
+            <button class="command-btn danger" id="resetBtn">清空</button>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-btn is-active" data-view="palace" aria-label="宫位">
+          <span>宫</span>
+          <small>宫位</small>
+        </button>
+        <button class="nav-btn" data-view="recruit" aria-label="入宫">
+          <span>纳</span>
+          <small>入宫</small>
+        </button>
+        <button class="nav-btn" data-view="living" aria-label="在世">
+          <span>册</span>
+          <small>在世</small>
+        </button>
+        <button class="nav-btn" data-view="cold" aria-label="冷宫">
+          <span>冷</span>
+          <small>冷宫</small>
+        </button>
+        <button class="nav-btn" data-view="dead" aria-label="已故">
+          <span>谥</span>
+          <small>已故</small>
+        </button>
+        <button class="nav-btn" data-view="children" aria-label="玉牒">
+          <span>嗣</span>
+          <small>玉牒</small>
+        </button>
+        <button class="nav-btn" data-view="chronicle" aria-label="史书">
+          <span>史</span>
+          <small>史书</small>
+        </button>
+      </nav>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <h2 id="modalTitle"></h2>
+          <button class="icon-btn" id="modalClose" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
