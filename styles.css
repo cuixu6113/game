@@ -118,6 +118,13 @@ h1 {
   margin-top: 16px;
 }
 
+.year-btn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  font-size: 1.05rem;
+}
+
 .meta-row span,
 .eyebrow,
 .tag {
@@ -291,6 +298,55 @@ main {
   background: #fffdf7;
 }
 
+.rank-0 {
+  border-color: rgba(197, 138, 43, 0.58);
+  background: linear-gradient(135deg, rgba(255, 250, 235, 0.98), rgba(247, 221, 151, 0.68));
+}
+
+.rank-1 {
+  border-color: rgba(126, 77, 145, 0.42);
+  background: linear-gradient(135deg, rgba(255, 253, 247, 0.98), rgba(220, 196, 235, 0.62));
+}
+
+.rank-2 {
+  border-color: rgba(140, 38, 48, 0.35);
+  background: linear-gradient(135deg, rgba(255, 253, 247, 0.98), rgba(244, 198, 177, 0.6));
+}
+
+.rank-3 {
+  border-color: rgba(36, 119, 104, 0.3);
+  background: linear-gradient(135deg, rgba(255, 253, 247, 0.96), rgba(204, 230, 218, 0.56));
+}
+
+.rank-4 {
+  border-color: rgba(66, 106, 152, 0.28);
+  background: linear-gradient(135deg, rgba(255, 253, 247, 0.96), rgba(205, 221, 239, 0.56));
+}
+
+.rank-5 {
+  border-color: rgba(142, 90, 45, 0.25);
+  background: linear-gradient(135deg, rgba(255, 253, 247, 0.96), rgba(235, 218, 194, 0.58));
+}
+
+.rank-6,
+.rank-7,
+.rank-8,
+.rank-9 {
+  background: #fffdf7;
+}
+
+.is-dead {
+  border-color: rgba(96, 78, 72, 0.26);
+  color: #6f615c;
+  background: linear-gradient(135deg, rgba(246, 242, 234, 0.96), rgba(223, 216, 204, 0.72));
+  filter: saturate(0.72);
+}
+
+.is-cold {
+  border-style: dashed;
+  background: linear-gradient(135deg, rgba(247, 248, 247, 0.96), rgba(217, 229, 226, 0.68));
+}
+
 .seat-card {
   position: relative;
   display: grid;
@@ -299,6 +355,7 @@ main {
   min-height: 74px;
   padding: 9px;
   overflow: hidden;
+  touch-action: manipulation;
 }
 
 .seat-card.empty {
@@ -385,6 +442,7 @@ main {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fffdf7;
+  touch-action: manipulation;
 }
 
 .pill-person .portrait {
@@ -474,6 +532,28 @@ main {
   grid-template-columns: 46px minmax(0, 1fr);
   gap: 10px;
   padding: 10px;
+  touch-action: manipulation;
+}
+
+.child-card.is-dead .portrait,
+.person-card.is-dead .portrait,
+.seat-card.is-dead .portrait,
+.pill-person.is-dead .portrait {
+  border-color: rgba(96, 78, 72, 0.34);
+  background:
+    radial-gradient(circle at 45% 34%, rgba(255, 255, 255, 0.26), transparent 22px),
+    linear-gradient(145deg, #7d716d, #b8ada3);
+}
+
+.child-main strong span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.child-group {
+  display: grid;
+  gap: 8px;
 }
 
 .person-card .portrait,
@@ -521,6 +601,46 @@ main {
 
 .archive-box > div {
   padding: 0 10px 10px;
+}
+
+.detail-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.note-paper {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid rgba(197, 138, 43, 0.28);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, rgba(197, 138, 43, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, #fffdf7, #fff6e6);
+  background-size: 22px 22px, auto;
+}
+
+.note-paper label {
+  color: var(--red);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.note-paper input,
+.note-paper textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: rgba(255, 253, 247, 0.88);
+  line-height: 1.55;
+}
+
+.note-paper textarea {
+  min-height: 128px;
+  resize: vertical;
 }
 
 .archive-item {

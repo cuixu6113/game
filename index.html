@@ -14,12 +14,14 @@
         <img class="palace-art" src="assets/palace.svg" alt="" />
         <div class="topbar-content">
           <div class="dynasty-line">
-            <span id="dynastyName">景熙王朝</span>
+            <span id="dynastyName">唐</span>
             <button class="icon-btn" id="renameBtn" aria-label="改元">改</button>
           </div>
           <h1 id="pageTitle">后宫现任总览</h1>
           <div class="meta-row">
-            <span id="eraText">景熙 1年</span>
+            <button class="icon-btn year-btn" id="yearMinusBtn" aria-label="上一年">−</button>
+            <span id="eraText">乾元 1年</span>
+            <button class="icon-btn year-btn" id="yearPlusBtn" aria-label="下一年">＋</button>
           </div>
         </div>
       </header>
@@ -27,7 +29,7 @@
       <main>
         <section class="view is-active" id="view-palace" data-title="后宫现任总览">
           <div class="section-head">
-            <h2>定额高位</h2>
+            <h2>宫位总览</h2>
             <span id="seatCount">0/22</span>
           </div>
           <div class="seat-board" id="seatBoard"></div>
@@ -45,6 +47,7 @@
             <button class="command-btn" data-action="official">进献</button>
             <button class="command-btn" data-action="folk">寻访</button>
             <button class="command-btn" data-action="tribute">藩贡</button>
+            <button class="command-btn" data-action="maid">宫女</button>
             <button class="command-btn" data-action="customPerson">记事</button>
           </div>
           <div class="section-head">
@@ -57,6 +60,7 @@
             <article><strong>官员进献</strong><span>文武官员进献世家女子</span></article>
             <article><strong>民间寻访</strong><span>良家女子由内廷采选</span></article>
             <article><strong>外族藩贡</strong><span>藩邦贵女入侍中宫</span></article>
+            <article><strong>宫女晋升</strong><span>宫人承宠后升入嫔御</span></article>
           </div>
         </section>
 
@@ -103,7 +107,7 @@
 
         <section class="view" id="view-children" data-title="皇子公主玉牒">
           <div class="action-grid">
-            <button class="command-btn" data-action="birth">添嗣</button>
+            <button class="command-btn" data-action="birth">侍寝</button>
             <button class="command-btn" data-action="heir">立储</button>
             <button class="command-btn" data-action="childTitle">封爵</button>
             <button class="command-btn" data-action="childEvent">履历</button>
