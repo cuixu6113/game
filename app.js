@@ -2,9 +2,9 @@ const RANKS = [
   { name: "皇后", cap: 1, high: true },
   { name: "皇贵妃", cap: 1, high: true },
   { name: "贵妃", cap: 2, high: true },
-  { name: "妃", cap: Infinity, high: true },
-  { name: "贵嫔", cap: Infinity, high: true },
-  { name: "嫔", cap: Infinity, high: true },
+  { name: "妃", cap: 4, high: true },
+  { name: "贵嫔", cap: 6, high: true },
+  { name: "嫔", cap: 8, high: true },
   { name: "贵人", cap: Infinity, high: false },
   { name: "才人", cap: Infinity, high: false },
   { name: "美人", cap: Infinity, high: false },
@@ -453,9 +453,9 @@ function renderSeatCard(rank, person, index) {
     <div class="portrait" style="${avatarStyle(person)}">${esc(shortName(person))}</div>
       <div class="seat-info">
       <strong>${esc(palaceName(person))}</strong>
-      <small>${esc([personAgeText(person), person.origin, person.channel].filter(Boolean).join(" · "))}</small>
+      <small>${esc(personAgeText(person))}</small>
     </div>
-    <span class="seat-badge">${esc(person.queenType || person.channel)}</span>
+    ${person.queenType ? `<span class="seat-badge">${esc(person.queenType)}</span>` : ""}
   `;
   bindPersonOpenAndVisit(card, person);
   return card;
@@ -468,7 +468,7 @@ function renderPillPerson(person) {
     <div class="portrait" style="${avatarStyle(person)}">${esc(shortName(person))}</div>
     <div>
       <span>${esc(palaceName(person))}</span>
-      <small>${esc([personAgeText(person), person.origin, person.channel].filter(Boolean).join(" · "))}</small>
+      <small>${esc(personAgeText(person))}</small>
     </div>
   `;
   bindPersonOpenAndVisit(pill, person);
@@ -513,16 +513,15 @@ function renderPersonCard(person) {
     ? `${yearName(state, person.deathYear || state.year)}薨逝`
     : person.status === "cold"
       ? `${yearName(state, person.coldYear || state.year)}入冷宫`
-      : person.channel;
+      : "";
   card.innerHTML = `
     <div class="portrait" style="${avatarStyle(person)}">${esc(shortName(person))}</div>
     <div class="person-main">
       <strong>${esc(consortName(person))}</strong>
-      <small>${esc([personAgeText(person), person.origin, statusDetail].filter(Boolean).join(" · "))}</small>
+      <small>${esc([personAgeText(person), statusDetail].filter(Boolean).join(" · "))}</small>
       <div class="tag-row">
         <span class="tag red">${esc(statusName(person.status))}</span>
         <span class="tag jade">${esc(person.rank)}</span>
-        <span class="tag">${esc(person.origin)}</span>
         ${queenLabel ? `<span class="tag jade">${esc(queenLabel)}</span>` : ""}
         ${person.posthumous ? `<span class="tag red">追封${esc(person.posthumous)}</span>` : ""}
         ${person.shi ? `<span class="tag">谥${esc(person.shi)}</span>` : ""}
@@ -616,12 +615,11 @@ function openPersonSheet(id) {
     <div class="person-card ${rankClass(person.rank)} ${person.status === "dead" ? "is-dead" : ""} ${person.status === "cold" ? "is-cold" : ""}">
       <div class="portrait" style="${avatarStyle(person)}">${esc(shortName(person))}</div>
       <div class="person-main">
-        <strong>${esc(person.origin)}</strong>
+        <strong>${esc(palaceName(person))}</strong>
         <small>${esc([
           personAgeText(person),
           person.marriedAge ? `迎娶${person.marriedAge}岁` : "",
           person.entryAge ? `入宫${person.entryAge}岁` : "",
-          person.channel,
         ].filter(Boolean).join(" · "))}</small>
         <div class="tag-row">
           <span class="tag red">${esc(statusName(person.status))}</span>
@@ -1104,24 +1102,44 @@ function visitConsort(mother) {
     return;
   }
   const gender = Math.random() > 0.5 ? "皇子" : "公主";
-  const childName = gender === "皇子" ? pick(names.boy) : pick(names.princess);
-  const label = childLabel(mother, state.year);
-  const child = addChild(state, {
-    name: childName,
-    gender,
-    motherId: mother.id,
-    born: state.year,
-    label,
-    title: "未封",
-    source: "侍寝",
+  openAttendanceBirthForm(mother, gender);
+}
+
+function openAttendanceBirthForm(mother, gender) {
+  const suggestedName = gender === "皇子" ? pick(names.boy) : pick(names.princess);
+  const birthYear = state.year;
+  showModal(`诞育${gender}`, `
+    <form class="form-grid note-paper" id="attendanceBirthForm">
+      <div class="empty-state">${esc(palaceName(mother))}诞育${esc(gender)}，请赐名后收入玉牒。</div>
+      <div class="field"><label>${esc(gender)}姓名</label><input name="name" value="${esc(suggestedName)}" maxlength="8" required autocomplete="off" /></div>
+      <button class="form-btn primary" type="submit">赐名入玉牒</button>
+    </form>
+  `);
+  const nameInput = document.querySelector("#attendanceBirthForm input[name='name']");
+  nameInput.focus();
+  nameInput.select();
+  document.querySelector("#attendanceBirthForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = new FormData(event.currentTarget).get("name").trim();
+    if (!name) return toast("请先为孩子取名");
+    const label = childLabel(mother, birthYear);
+    const child = addChild(state, {
+      name,
+      gender,
+      motherId: mother.id,
+      born: birthYear,
+      label,
+      title: "未封",
+      source: "侍寝",
+    });
+    mother.lastBirthYear = birthYear;
+    child.history.push(`${yearName(state, birthYear)} 侍寝后诞生，记${label}`);
+    mother.history.push(`${yearName(state, birthYear)} 侍寝有孕，诞育${child.gender}${child.name}`);
+    record(state, `${consortName(mother)}侍寝有孕，诞育${child.gender}${child.name}，记${label}。`, birthYear);
+    closeModal();
+    toast(`诞育${child.gender}${child.name}`);
+    render();
   });
-  mother.lastBirthYear = state.year;
-  child.history.push(`${yearName()} 侍寝后诞生，记${label}`);
-  mother.history.push(`${yearName()} 侍寝有孕，诞育${child.gender}${child.name}`);
-  record(state, `${consortName(mother)}侍寝有孕，诞育${child.gender}${child.name}，记${label}。`);
-  closeModal();
-  toast(`诞育${child.gender}${child.name}`);
-  render();
 }
 
 function openOldChildForm(mother) {
@@ -1507,7 +1525,7 @@ function choosePerson(title, candidates, onChoose) {
   showModal(title, candidates.map((person) => `
     <button class="choice-btn" data-person="${person.id}">
       <strong>${esc(consortName(person))}</strong>
-      <small>${esc(person.origin)} · ${esc(person.channel)}</small>
+      <small>${esc(person.rank)} · ${esc(personAgeText(person))}</small>
     </button>
   `).join(""));
   els.modalBody.querySelectorAll("[data-person]").forEach((button) => {

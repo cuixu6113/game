@@ -1,4 +1,4 @@
-const CACHE_NAME = "harem-career-mobile-v5";
+const CACHE_NAME = "harem-career-mobile-v8";
 const ASSETS = [
   "./",
   "./index.html",
